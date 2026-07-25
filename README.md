@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alindra Setya Ardana — Personal Website
 
-## Getting Started
+Website personal Alindra Setya Ardana, Presales Engineer & Technology Builder.
+Live di [www.alindra.my.id](https://www.alindra.my.id).
 
-First, run the development server:
+Rebuild dari versi static HTML lama (masih tersimpan di branch
+[`backup-main-static`](../../tree/backup-main-static), juga dipakai sebagai
+fallback GitHub Pages kalau server production sedang down) menjadi Next.js App
+Router dengan animasi Framer Motion dan konten bilingual (Indonesia/English).
+
+## Stack
+
+- **Next.js** (App Router) + TypeScript
+- **Tailwind CSS v4**
+- **Framer Motion** — scroll reveal, staggered hero, pinned slideshow di
+  section Proyek
+- **next/image** + `sharp` — optimasi gambar
+- Deploy sebagai **Docker image** (self-hosted di VPS, di belakang Cloudflare)
+
+## Struktur konten
+
+Semua teks (Indonesia + English) dipusatkan di [`content/data.ts`](content/data.ts)
+sebagai objek typed, supaya section components tinggal `.map()`. Bahasa bisa
+di-switch lewat tombol ID/EN di navbar (client-side, tersimpan di
+`localStorage`, tanpa routing terpisah).
+
+Halaman:
+- `/` — homepage (hero, tentang, peran presales, area pengalaman, 5 studi
+  kasus proyek terbaik, CTA catatan & buku)
+- `/proyek` — semua proyek & eksperimen
+- `/buku` dan `/buku/[slug]` — daftar buku dan halaman detail per buku
+- `/kontak` — halaman kontak (juga ada sebagai section scroll di homepage)
+
+## Development
+
+Dev server jalan di dalam Docker (WSL di Windows), bukan `npm run dev`
+langsung di host:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose -f docker-compose.dev.yml up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:8080](http://localhost:8080). Ada bind mount + hot
+reload aktif.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Kalau butuh jalankan tanpa Docker:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+## Production build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+docker build -t alindra-site .
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Multi-stage build (`deps` → `builder` → `runner`), runtime pakai
+`node:20-alpine`, non-root user, `output: 'standalone'` biar image ringkas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploy ke VPS pakai `docker save`/`docker load` (bukan clone + build di
+server):
 
-## Deploy on Vercel
+```bash
+docker save alindra-site:latest | gzip > dist/alindra-site.tar.gz
+# scp dist/alindra-site.tar.gz ke VPS, lalu di VPS:
+docker load -i alindra-site.tar.gz
+docker compose -f docker-compose.prod.yml up -d
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SSL/TLS dihandle penuh oleh Cloudflare (Tunnel) — tidak ada cert apapun yang
+perlu di-setup di container atau VPS.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Yang sengaja tidak ada
+
+- CMS — konten statis di `content/data.ts`, cukup untuk satu orang
+- Auth/login, database
+- Test suite (Jest/Playwright) — situs konten, bukan aplikasi dengan business
+  logic

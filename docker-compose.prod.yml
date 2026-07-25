@@ -1,0 +1,15 @@
+services:
+  web:
+    image: alindra-site:latest
+    container_name: alindra-portofolio
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

@@ -1,6 +1,6 @@
 services:
   web:
-    image: alindra-site:0.2.0
+    image: alindra/alindra-portofolio:1.1.0
     container_name: alindra-portofolio
     restart: unless-stopped
     ports:

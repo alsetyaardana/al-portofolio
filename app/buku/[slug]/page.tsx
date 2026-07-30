@@ -15,13 +15,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const book = books.find((b) => b.slug === slug);
   if (!book) return {};
+  const title = `${book.title.id} — Buku Gratis Alindra Setya Ardana`;
+  const description = book.summary.id[0].slice(0, 155);
   return {
-    title: `${book.title.id} — Buku Gratis Alindra Setya Ardana`,
-    description: book.summary.id[0].slice(0, 155),
+    title,
+    description,
+    alternates: { canonical: `/buku/${book.slug}` },
     openGraph: {
-      title: `${book.title.id} — Buku Gratis Alindra Setya Ardana`,
-      description: book.summary.id[0].slice(0, 155),
+      title,
+      description,
       type: "book",
+      url: `/buku/${book.slug}`,
+      images: [book.cover.src],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: [book.cover.src],
     },
   };

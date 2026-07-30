@@ -1,10 +1,10 @@
 services:
   web:
-    image: alindra-site:latest
+    image: alindra-site:0.2.0
     container_name: alindra-portofolio
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - NODE_ENV=production
     networks:

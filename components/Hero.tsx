@@ -50,10 +50,18 @@ export function Hero() {
             // {t(hero.eyebrow, lang)}
           </motion.p>
           <h1 className="mb-6 text-balance font-display text-4xl font-semibold leading-tight md:text-5xl">
+            <motion.span
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.7, ease: [0.2, 0.7, 0.3, 1] }}
+              className="mb-2 block font-body text-lg font-medium text-text-dim md:text-xl"
+            >
+              Alindra Setya Ardana
+            </motion.span>
             {headlineParts.map((part, i) => (
               <motion.span
                 key={part}
-                custom={i}
+                custom={i + 1}
                 initial="hidden"
                 animate="show"
                 variants={lineVariants}

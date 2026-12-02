@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
 export type Lang = "id" | "en";
 
@@ -13,20 +13,32 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "alindra-lang";
+const EVENT_NAME = "alindra-lang-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(EVENT_NAME, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(EVENT_NAME, callback);
+  };
+}
+
+function getSnapshot(): Lang {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return stored === "en" ? "en" : "id";
+}
+
+function getServerSnapshot(): Lang {
+  return "id";
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("id");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "id" || stored === "en") {
-      setLangState(stored);
-    }
-  }, []);
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const setLang = (next: Lang) => {
-    setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
+    window.dispatchEvent(new Event(EVENT_NAME));
   };
 
   const toggleLang = () => setLang(lang === "id" ? "en" : "id");

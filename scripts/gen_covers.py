@@ -22,8 +22,25 @@ SIGNAL = (91, 157, 255)
 SIGNAL_DIM = (35, 64, 122)
 TEXT_DIM = (154, 165, 177)
 
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
-FONT_BOLD = r"C:\Windows\Fonts\segoeuib.ttf" if os.path.exists(r"C:\Windows\Fonts\segoeuib.ttf") else r"C:\Windows\Fonts\arialbd.ttf"
+FONT_MONO = next(
+    (p for p in [
+        r"C:\Windows\Fonts\consola.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+    ] if os.path.exists(p)),
+    None,
+)
+FONT_BOLD = next(
+    (p for p in [
+        r"C:\Windows\Fonts\segoeuib.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ] if os.path.exists(p)),
+    None,
+)
 
 # Cover art is displayed with object-cover in containers as narrow as
 # aspect-[4/3] (Work.tsx) while the source is 16:9 - that crops up to ~200px
@@ -57,7 +74,7 @@ def draw_frame(draw):
 
 
 def draw_kicker(draw, label):
-    font = ImageFont.truetype(FONT_MONO, 26)
+    font = ImageFont.truetype(FONT_MONO, 26) if FONT_MONO else ImageFont.load_default()
     pad_x, pad_y = 18, 10
     bbox = draw.textbbox((0, 0), label, font=font)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
@@ -67,7 +84,7 @@ def draw_kicker(draw, label):
 
 
 def draw_title(draw, title):
-    font = ImageFont.truetype(FONT_BOLD, 56)
+    font = ImageFont.truetype(FONT_BOLD, 56) if FONT_BOLD else ImageFont.load_default()
     draw.text((SAFE_MARGIN, H - 130), title, font=font, fill=(245, 247, 250))
 
 
@@ -162,16 +179,45 @@ def make_cover(filename, kicker, title, motif_fn):
     print("wrote", path, img.size)
 
 
+def draw_ndr_edr(draw):
+    cx, cy = W * 0.66, H * 0.46
+    s = 165
+    # Outer network ring + endpoint nodes
+    for rad in [s * 1.15, s * 1.45]:
+        draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=BORDER_STRONG, width=2)
+    for i in range(6):
+        a = 2 * math.pi * i / 6 + 0.25
+        nx, ny = cx + s * 1.3 * math.cos(a), cy + s * 1.3 * math.sin(a)
+        draw.line([(cx, cy), (nx, ny)], fill=SIGNAL_DIM, width=2)
+        draw.ellipse([nx - 8, ny - 8, nx + 8, ny + 8], fill=SIGNAL)
+    # Central shield
+    pts = [
+        (cx, cy - s * 0.78), (cx + s * 0.6, cy - s * 0.42), (cx + s * 0.6, cy + s * 0.2),
+        (cx, cy + s * 0.85), (cx - s * 0.6, cy + s * 0.2), (cx - s * 0.6, cy - s * 0.42),
+    ]
+    draw.polygon(pts, fill=SURFACE, outline=ACCENT, width=5)
+    draw.line([(cx - s * 0.26, cy + 4), (cx - s * 0.05, cy + s * 0.24), (cx + s * 0.3, cy - s * 0.22)],
+              fill=SIGNAL, width=7, joint="curve")
+
+
+def draw_ai_assistant(draw):
+    cx, cy = W * 0.66, H * 0.46
+    node_web(draw, cx, cy, 200, n=10, color=ACCENT, seed=0.6)
+    # Multimodal concentric pulse rings around Hermes core
+    for rad, col in [(42, SIGNAL), (82, ACCENT_DIM)]:
+        draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=col, width=3)
+
+
 COVERS = [
     ("work-network-hospital.png", "ENTERPRISE NETWORK", "Network Hospital", draw_network),
     ("work-ngfw-hospital.png", "CYBERSECURITY", "NGFW Hospital", draw_shield),
+    ("work-ndr-endpoint-security.png", "CYBERSECURITY", "NDR & Endpoint Security", draw_ndr_edr),
     ("work-rfid-asset-tracking.png", "RFID & VISIBILITY", "RFID Asset Tracking", draw_rfid),
     ("work-eas-gate-rfid.png", "RFID & VISIBILITY", "EAS Gate RFID", draw_rfid),
     ("work-rfid-linen-visibility.png", "RFID & VISIBILITY", "RFID Linen Visibility", draw_rfid),
-    ("work-paralife-ai.png", "SOFTWARE & AI", "Paralife", draw_brain_web),
-    ("work-laut-jaya.png", "SOFTWARE & AI", "Laut Jaya", draw_droplet_stack),
+    ("work-laut-jaya.png", "SOFTWARE & SYSTEMS", "Laut Jaya", draw_droplet_stack),
     ("work-rfid-warehouse.png", "RFID & VISIBILITY", "RFID for Warehouse", draw_grid_boxes),
-    ("work-automation-finance.png", "AUTOMATION", "Automation Finance", draw_chart),
+    ("work-ai-personal-assistant.png", "AI AGENT & SYSTEMS", "AI Personal Assistant", draw_ai_assistant),
 ]
 
 if __name__ == "__main__":

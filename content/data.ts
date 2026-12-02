@@ -8,13 +8,59 @@ export function t(bi: Bi, lang: Lang): string {
 
 export const nav = {
   proyek: { id: "Proyek", en: "Projects" } as Bi,
+  blog: { id: "Blog", en: "Blog" } as Bi,
   buku: { id: "Buku", en: "Book" } as Bi,
-  catatan: { id: "Catatan", en: "Notes" } as Bi,
-  kontak: { id: "Kontak", en: "Contact" } as Bi,
+  about: { id: "About Me", en: "About Me" } as Bi,
+};
+
+export const socialLinks = {
+  linkedin: "https://www.linkedin.com/in/alindra-setya-ardana-7a0a78281/",
+  github: "https://github.com/alsetyaardana",
+};
+
+export const hub = {
+  headlineLines: {
+    id: ["Karya, catatan,", "dan perjalanan saya."],
+    en: ["My work, notes,", "and journey."],
+  } as BiList,
+  lead: {
+    id: "Halo, selamat datang di ruang pribadi saya — tempat berkumpulnya cerita tentang siapa saya, apa yang sudah saya kerjakan, buku, serta pemikiran yang saya tuangkan lewat tulisan.",
+    en: "Hi, welcome to my personal space — a hub gathering who I am, the work I've done, books, and the thoughts I put into writing.",
+  } as Bi,
+  cards: {
+    proyekKicker: { id: "01 · Proyek", en: "01 · Projects" } as Bi,
+    proyekTitle: { id: "Studi Kasus & Sistem", en: "Case Studies & Systems" } as Bi,
+    proyekDesc: {
+      id: "Enterprise network, NDR & EDR, RFID visibility, hingga AI Personal Assistant berbasis Hermes.",
+      en: "Enterprise networks, NDR & EDR, RFID visibility, and a Hermes-based AI Personal Assistant.",
+    } as Bi,
+    proyekCta: { id: "Lihat semua proyek", en: "Explore all projects" } as Bi,
+    blogKicker: { id: "02 · Blog", en: "02 · Blog" } as Bi,
+    blogTitle: { id: "Catatan & Tulisan", en: "Notes & Articles" } as Bi,
+    blogDesc: {
+      id: "Catatan teknis, produktivitas, dan tulisan personal dengan penanda transparan AI-assisted dan orisinal.",
+      en: "Technical notes, productivity reflections, and personal writing with clear AI-assisted and original labels.",
+    } as Bi,
+    blogCta: { id: "Baca semua artikel", en: "Browse all articles" } as Bi,
+    bukuKicker: { id: "03 · Buku", en: "03 · Book" } as Bi,
+    bukuTitle: { id: "Ebook Gratis", en: "Free Ebook" } as Bi,
+    bukuDesc: {
+      id: "Cerita & kerangka komunikasi kerja dari pengalaman lapangan langsung dalam format PDF.",
+      en: "Workplace communication stories and frameworks from direct experience in free PDF format.",
+    } as Bi,
+    bukuCta: { id: "Lihat detail buku", en: "View book details" } as Bi,
+    aboutKicker: { id: "04 · About Me", en: "04 · About Me" } as Bi,
+    aboutTitle: { id: "Profil, Pengalaman & Kontak", en: "Profile, Experience & Contact" } as Bi,
+    aboutDesc: {
+      id: "Peran dalam menjembatani kebutuhan bisnis dan teknologi, area keahlian, serta kontak langsung.",
+      en: "Bridging business needs and technology, areas of expertise, and direct contact details.",
+    } as Bi,
+    aboutCta: { id: "Buka About Me", en: "Open About Me" } as Bi,
+    contactCta: { id: "Kontak", en: "Contact" } as Bi,
+  },
 };
 
 export const hero = {
-  eyebrow: { id: "Presales Engineer · Technology Builder", en: "Presales Engineer · Technology Builder" } as Bi,
   headlineLines: {
     id: ["Memahami kebutuhan,", "merancang solusi, dan", "membuat teknologi lebih mudah diterapkan."],
     en: ["Understanding needs,", "designing solutions, and", "making technology easier to implement."],
@@ -29,12 +75,6 @@ export const hero = {
   } as Bi,
   ctaExperience: { id: "Lihat Pengalaman", en: "View Experience" } as Bi,
   ctaWork: { id: "Lihat Proyek", en: "View Projects" } as Bi,
-  photo: {
-    src: "/images/alindra-semi-formal.png",
-    width: 941,
-    height: 927,
-    alt: "Foto semi-formal Alindra Setya Ardana",
-  },
 };
 
 export const about = {
@@ -157,14 +197,17 @@ export const workSection = {
   kicker: { id: "Proyek terpilih", en: "Selected projects" } as Bi,
   title: { id: "Proyek & Eksperimen Pilihan", en: "Selected Projects & Experiments" } as Bi,
   homeIntro: {
-    id: "5 studi kasus terbaik dari project yang saya handle, baik dalam konteks profesional maupun pribadi. Scroll untuk melihat tiap proyek satu per satu.",
-    en: "The 5 best case studies from projects I've handled, both professional and personal. Scroll to see each project one at a time.",
+    id: "Studi kasus terbaik dari project yang saya handle, baik dalam konteks profesional maupun pribadi.",
+    en: "Top case studies from projects I've handled, both professional and personal.",
   } as Bi,
   allIntro: {
-    id: "Daftar lengkap project yang saya handle, baik dalam konteks profesional maupun pribadi. Sebagian berupa case study, sebagian lainnya adalah eksperimen untuk menguji ide, workflow, dan pendekatan integrasi.",
-    en: "A complete list of projects I've handled, both professional and personal. Some are case studies, others are experiments to test ideas, workflows, and integration approaches.",
+    id: "Daftar lengkap project yang saya handle, baik dalam konteks profesional maupun pribadi. Sebagian berupa case study, sebagian lainnya adalah eksperimen untuk menguji ide, workflow, dan integrasi AI.",
+    en: "A complete list of projects I've handled, both professional and personal. Some are case studies, others are experiments to test ideas, workflows, and AI integration.",
   } as Bi,
   allTitle: { id: "Semua Proyek & Eksperimen", en: "All Projects & Experiments" } as Bi,
+  filterAll: { id: "Semua", en: "All" } as Bi,
+  filterPro: { id: "Professional", en: "Professional" } as Bi,
+  filterPersonal: { id: "Personal & Independent", en: "Personal & Independent" } as Bi,
   labelKonteks: { id: "Konteks:", en: "Context:" } as Bi,
   labelRole: { id: "Role:", en: "Role:" } as Bi,
   labelSolusi: { id: "Ringkasan Solusi:", en: "Solution Summary:" } as Bi,
@@ -173,6 +216,7 @@ export const workSection = {
 
 export type Project = {
   slug: string;
+  category: "professional" | "personal";
   type: Bi;
   status: Bi;
   title: Bi;
@@ -191,7 +235,64 @@ export function getTopPicks(list: Project[]) {
 
 export const projects: Project[] = [
   {
+    slug: "ndr-endpoint-security",
+    category: "professional",
+    type: { id: "Professional Use Case", en: "Professional Use Case" },
+    status: { id: "Handled", en: "Handled" },
+    title: { id: "NDR & Endpoint Security", en: "NDR & Endpoint Security" },
+    konteks: {
+      id: "Sebuah perusahaan logistik membutuhkan visualisasi keamanan menyeluruh dari sisi endpoint dan network, karena sebelumnya baru menggunakan endpoint security saja.",
+      en: "A logistics company needed unified security visibility across both endpoints and the network, as they previously only had endpoint security in place.",
+    },
+    role: {
+      id: "Presales Engineer — dari requirement discovery, solution mapping, hingga technical validation (POC).",
+      en: "Presales Engineer — from requirement discovery and solution mapping through technical validation (POC).",
+    },
+    solusi: {
+      id: "Menawarkan solusi terintegrasi AIStorm EDR & NDR sebagai satu paket perlindungan yang mampu membaca aktivitas jaringan, mendeteksi anomali, dan mengidentifikasi kerentanan di lingkungan customer.",
+      en: "Proposed an integrated AIStorm EDR & NDR solution as a unified protection suite capable of reading network activity, detecting anomalies, and identifying vulnerabilities across the customer environment.",
+    },
+    tags: "NDR · EDR · AIStorm · Endpoint security · Network visibility · POC",
+    image: {
+      src: "/images/work-ndr-endpoint-security.png",
+      width: 1600,
+      height: 900,
+      alt: "Ilustrasi solusi AIStorm EDR dan NDR untuk perusahaan logistik",
+    },
+    featured: true,
+    topPick: true,
+  },
+  {
+    slug: "ai-personal-assistant",
+    category: "personal",
+    type: { id: "Personal Project", en: "Personal Project" },
+    status: { id: "Active Development", en: "Active Development" },
+    title: { id: "AI Personal Assistant", en: "AI Personal Assistant" },
+    konteks: {
+      id: "Untuk meminimalisir input manual satu per satu di berbagai sistem, dibutuhkan tool yang dapat menerima natural language, gambar, dan voice note untuk pencatatan pekerjaan, kuliah, habits, finance, hingga pengelolaan server.",
+      en: "To minimize repetitive manual data entry across systems, a unified tool was needed to accept natural language, images, and voice notes for tracking work, university, habits, finance, and server tasks.",
+    },
+    role: {
+      id: "Product Owner · Solution Designer · AI Agent Builder.",
+      en: "Product Owner · Solution Designer · AI Agent Builder.",
+    },
+    solusi: {
+      id: "Mengkustomisasi AI agent berbasis Hermes yang terintegrasi dengan data pribadi untuk pencatatan multimodal harian sekaligus manajemen infrastruktur pribadi seperti VPS Debian dan DNS Cloudflare.",
+      en: "Customized a Hermes-based AI agent integrated with personal data for multimodal daily tracking as well as managing personal infrastructure including a Debian VPS and Cloudflare DNS.",
+    },
+    tags: "AI Agent · Hermes · Multimodal · Debian VPS · Cloudflare DNS · Productivity",
+    image: {
+      src: "/images/work-ai-personal-assistant.png",
+      width: 1600,
+      height: 900,
+      alt: "Ilustrasi AI Personal Assistant berbasis Hermes untuk produktivitas dan manajemen infrastruktur",
+    },
+    featured: true,
+    topPick: true,
+  },
+  {
     slug: "network-hospital",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "Network Hospital", en: "Network Hospital" },
@@ -219,6 +320,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ngfw-hospital",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "NGFW Hospital", en: "NGFW Hospital" },
@@ -243,6 +345,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rfid-aset-tracking",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "RFID Aset Tracking", en: "RFID Asset Tracking" },
@@ -267,6 +370,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eas-gate-rfid",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "EAS Gate RFID", en: "EAS Gate RFID" },
@@ -291,6 +395,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rfid-linen-visibility",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "RFID Linen Visibility", en: "RFID Linen Visibility" },
@@ -317,31 +422,8 @@ export const projects: Project[] = [
     topPick: true,
   },
   {
-    slug: "paralife",
-    type: { id: "Personal System", en: "Personal System" },
-    status: { id: "Active Development", en: "Active Development" },
-    title: { id: "Paralife", en: "Paralife" },
-    konteks: {
-      id: "Dalam kehidupan harian, sering kali dibutuhkan second brain untuk membantu menjaga keseimbangan antara kebutuhan personal dan profesional.",
-      en: "In everyday life, a second brain is often needed to help maintain balance between personal and professional needs.",
-    },
-    role: { id: "Product Owner · Solution Designer · Developer.", en: "Product Owner · Solution Designer · Developer." },
-    solusi: {
-      id: "Personal productivity and life-management system yang menghubungkan task, activity, planning, focus session, capture, dan personal finance dalam satu environment.",
-      en: "A personal productivity and life-management system connecting tasks, activities, planning, focus sessions, capture, and personal finance in one environment.",
-    },
-    tags: "PARA method · Timeboxing · Centralized management · Web and Android application",
-    image: {
-      src: "/images/work-paralife-ai.png",
-      width: 1600,
-      height: 900,
-      alt: "Ilustrasi Paralife AI untuk second brain dan daily management",
-    },
-    featured: true,
-    topPick: true,
-  },
-  {
     slug: "laut-jaya",
+    category: "personal",
     type: { id: "Independent Project", en: "Independent Project" },
     status: { id: "Active Development", en: "Active Development" },
     title: { id: "Laut Jaya", en: "Laut Jaya" },
@@ -366,6 +448,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rfid-warehouse",
+    category: "professional",
     type: { id: "Professional Use Case", en: "Professional Use Case" },
     status: { id: "Handled", en: "Handled" },
     title: { id: "RFID for Warehouse", en: "RFID for Warehouse" },
@@ -391,50 +474,38 @@ export const projects: Project[] = [
     featured: false,
     topPick: false,
   },
-  {
-    slug: "automation-finance",
-    type: { id: "Personal Case", en: "Personal Case" },
-    status: { id: "Automation", en: "Automation" },
-    title: { id: "Automation Finance", en: "Automation Finance" },
-    konteks: {
-      id: "Pendataan pengeluaran pribadi sering kali sulit dijaga konsistensinya jika dilakukan secara manual.",
-      en: "Keeping personal expense records consistent is often hard to maintain when done manually.",
-    },
-    role: { id: "Solution Builder.", en: "Solution Builder." },
-    solusi: {
-      id: "Memanfaatkan n8n untuk otomatisasi input ke sistem finance pribadi, sehingga pencatatan pengeluaran dapat berjalan lebih terstruktur.",
-      en: "Used n8n to automate data entry into a personal finance system, making expense tracking more structured.",
-    },
-    tags: "n8n · Personal finance · Workflow automation · Data entry",
-    image: {
-      src: "/images/work-automation-finance.png",
-      width: 1600,
-      height: 900,
-      alt: "Ilustrasi automation finance pribadi menggunakan n8n",
-    },
-    featured: false,
-    topPick: false,
-  },
 ];
 
-export const ctaNotes = {
-  kicker: { id: "Catatan", en: "Notes" } as Bi,
-  title: { id: "Catatan & Experience Sharing", en: "Notes & Experience Sharing" } as Bi,
-  body: {
-    id: "Saya menulis tentang hal-hal yang saya temui dan pelajari, mulai dari network, security, infrastructure, RFID, automation, software development, AI, hingga proses belajar dan pengembangan diri.",
-    en: "I write about things I encounter and learn — from network, security, infrastructure, RFID, automation, and software development, to AI, learning processes, and personal growth.",
+export const blogCopy = {
+  kicker: { id: "Blog", en: "Blog" } as Bi,
+  title: { id: "Catatan & Tulisan", en: "Blog & Technical Notes" } as Bi,
+  intro: {
+    id: "Kumpulan catatan teknis, produktivitas, dan pengalaman pribadi. Setiap artikel ditandai secara transparan antara tulisan AI-assisted dan tulisan manual.",
+    en: "A collection of technical notes, productivity reflections, and personal experiences. Every article is transparently marked as AI-assisted or original.",
   } as Bi,
-  action: { id: "Baca Catatan Saya", en: "Read My Notes" } as Bi,
-};
-
-export const ctaBooks = {
-  kicker: { id: "Buku", en: "Book" } as Bi,
-  title: { id: "Buku yang Saya Tulis", en: "Books I've Written" } as Bi,
-  body: {
-    id: "Beberapa buku gratis yang saya tulis dari pengalaman kerja langsung, bukan teori akademik, mulai dari komunikasi, karier, sampai topik lain yang akan menyusul. Semua bisa dibaca dan diunduh gratis dalam format PDF.",
-    en: "A few free books I've written from direct work experience, not academic theory — covering communication, career, and more topics to come. All can be read and downloaded for free in PDF format.",
+  searchPlaceholder: { id: "Cari judul, topik, atau tag...", en: "Search title, topic, or tag..." } as Bi,
+  filterAll: { id: "Semua", en: "All" } as Bi,
+  filterOriginal: { id: "Tulisan Sendiri", en: "Original" } as Bi,
+  filterAi: { id: "AI-Assisted", en: "AI-Assisted" } as Bi,
+  allCategories: { id: "Semua Kategori", en: "All Categories" } as Bi,
+  allLangs: { id: "Semua Bahasa", en: "All Languages" } as Bi,
+  badgeAi: { id: "AI-Assisted", en: "AI-Assisted" } as Bi,
+  badgeOriginal: { id: "Tulisan Sendiri", en: "Original" } as Bi,
+  aiDisclosure: {
+    id: "Catatan ini ditulis dan dirapikan dengan bantuan AI, lalu dikurasi oleh Alindra.",
+    en: "This note was drafted and structured with AI assistance and curated by Alindra.",
   } as Bi,
-  action: { id: "Lihat Semua Buku", en: "See All Books" } as Bi,
+  originalDisclosure: {
+    id: "Ditulis langsung secara manual oleh Alindra Setya Ardana tanpa generasi AI.",
+    en: "Written manually by Alindra Setya Ardana without AI text generation.",
+  } as Bi,
+  minRead: { id: "mnt baca", en: "min read" } as Bi,
+  tocTitle: { id: "Daftar Isi", en: "Table of Contents" } as Bi,
+  backToBlog: { id: "Kembali ke Blog", en: "Back to Blog" } as Bi,
+  emptyState: {
+    id: "Belum ada artikel yang cocok dengan filter ini.",
+    en: "No articles match the current filter.",
+  } as Bi,
 };
 
 export const contact = {
@@ -456,10 +527,11 @@ export const contact = {
 };
 
 export const externalLinks = {
-  notes: "https://notes.alindra.my.id/",
+  blog: "/blog",
   buku: "/buku",
   proyek: "/proyek",
-  kontak: "/kontak",
+  about: "/about",
+  kontak: "/about#contact",
 };
 
 export const bukuListPage = {

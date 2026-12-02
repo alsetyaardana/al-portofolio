@@ -194,7 +194,7 @@ export function BookDetailClient({ book }: { book: Book }) {
                 >
                   {t(bookDetailPage.downloadCta, lang)} ↓
                 </a>
-                <Link href="/#about" className="border-b border-border-strong text-sm">
+                <Link href="/about" className="border-b border-border-strong text-sm">
                   {t(bookDetailPage.bacaProfil, lang)} →
                 </Link>
               </div>

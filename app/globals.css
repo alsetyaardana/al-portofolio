@@ -57,10 +57,16 @@
   --color-text-dim: var(--text-dim);
   --color-text-faint: var(--text-faint);
   --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
   --color-signal: var(--signal);
-  --font-body: var(--font-body);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+  --color-signal-dim: var(--signal-dim);
+  --font-body: var(--font-body), var(--font-cjk), system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-cjk), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 ::selection {

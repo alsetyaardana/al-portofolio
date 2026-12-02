@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, IBM_Plex_Mono, Noto_Sans_SC } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { CommandProvider } from "@/components/CommandProvider";
+import { getAllPosts } from "@/lib/blog";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,10 +24,17 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const notoSansSc = Noto_Sans_SC({
+  variable: "--font-cjk",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  preload: false,
+});
+
 const siteName = "Alindra Setya Ardana";
 const siteTitle = "Alindra Setya Ardana | Presales Engineer & Technology Builder";
 const siteDescription =
-  "Website personal Alindra Setya Ardana, Presales Engineer yang membagikan pengalaman seputar network, security, infrastructure, RFID, automation, software, dan AI.";
+  "Website personal Alindra Setya Ardana — hub proyek, blog catatan teknis, buku, dan profil sebagai Presales Engineer & Technology Builder.";
 const siteUrl = "https://www.alindra.my.id";
 
 export const metadata: Metadata = {
@@ -42,8 +51,9 @@ export const metadata: Metadata = {
     "Technology Builder",
     "Enterprise Network",
     "Cybersecurity",
+    "NDR EDR",
     "RFID",
-    "Automation",
+    "AI Agent",
   ],
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
@@ -90,14 +100,14 @@ const personJsonLd = {
   url: siteUrl,
   jobTitle: "Presales Engineer",
   description: siteDescription,
-  image: `${siteUrl}/images/alindra-semi-formal.png`,
   knowsAbout: [
     "Enterprise Network",
     "Cybersecurity",
+    "NDR & EDR",
     "Infrastructure & Datacenter",
     "RFID & Operational Visibility",
     "Automation & System Integration",
-    "Software & AI Experiments",
+    "AI Agents & Software Experiments",
   ],
 };
 
@@ -106,10 +116,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const allPosts = getAllPosts();
+
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable} ${notoSansSc.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-text font-body">
         <script
@@ -117,7 +129,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <MotionConfig reducedMotion="user">
-          <LanguageProvider>{children}</LanguageProvider>
+          <LanguageProvider>
+            <CommandProvider posts={allPosts}>{children}</CommandProvider>
+          </LanguageProvider>
         </MotionConfig>
       </body>
     </html>

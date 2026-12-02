@@ -31,8 +31,8 @@ export const hero = {
   ctaWork: { id: "Lihat Proyek", en: "View Projects" } as Bi,
   photo: {
     src: "/images/alindra-semi-formal.png",
-    width: 447,
-    height: 558,
+    width: 941,
+    height: 927,
     alt: "Foto semi-formal Alindra Setya Ardana",
   },
 };
@@ -210,8 +210,8 @@ export const projects: Project[] = [
     tags: "Network design · Router · Switch · Access point · Maipu",
     image: {
       src: "/images/work-network-hospital.png",
-      width: 1742,
-      height: 1105,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi solusi network hospital end-to-end",
     },
     featured: true,
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     image: {
       src: "/images/work-ngfw-hospital.png",
       width: 1600,
-      height: 899,
+      height: 900,
       alt: "Ilustrasi solusi NGFW untuk proteksi network rumah sakit",
     },
     featured: true,
@@ -258,8 +258,8 @@ export const projects: Project[] = [
     tags: "RFID · Asset tracking · Audit automation",
     image: {
       src: "/images/work-rfid-asset-tracking.png",
-      width: 900,
-      height: 485,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi solusi RFID untuk asset tracking",
     },
     featured: true,
@@ -282,8 +282,8 @@ export const projects: Project[] = [
     tags: "RFID · EAS gate · Retail security · Anti-theft",
     image: {
       src: "/images/work-eas-gate-rfid.png",
-      width: 547,
-      height: 294,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi solusi EAS gate RFID untuk retail anti-theft",
     },
     featured: true,
@@ -309,8 +309,8 @@ export const projects: Project[] = [
     tags: "RFID · System integration · Operational workflow",
     image: {
       src: "/images/work-rfid-linen-visibility.png",
-      width: 602,
-      height: 413,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi solusi RFID Linen Visibility",
     },
     featured: true,
@@ -333,8 +333,8 @@ export const projects: Project[] = [
     tags: "PARA method · Timeboxing · Centralized management · Web and Android application",
     image: {
       src: "/images/work-paralife-ai.png",
-      width: 1739,
-      height: 1095,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi Paralife AI untuk second brain dan daily management",
     },
     featured: true,
@@ -357,8 +357,8 @@ export const projects: Project[] = [
     tags: "Web application · Android application · Stock visibility · Sales operation",
     image: {
       src: "/images/work-laut-jaya.png",
-      width: 1730,
-      height: 1108,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi aplikasi operasional Laut Jaya",
     },
     featured: false,
@@ -384,8 +384,8 @@ export const projects: Project[] = [
     tags: "RFID · Warehouse operation · Fixed reader · Pallet and rack tagging · POC",
     image: {
       src: "/images/work-rfid-warehouse.png",
-      width: 800,
-      height: 457,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi solusi RFID untuk operasional warehouse",
     },
     featured: false,
@@ -408,8 +408,8 @@ export const projects: Project[] = [
     tags: "n8n · Personal finance · Workflow automation · Data entry",
     image: {
       src: "/images/work-automation-finance.png",
-      width: 1714,
-      height: 775,
+      width: 1600,
+      height: 900,
       alt: "Ilustrasi automation finance pribadi menggunakan n8n",
     },
     featured: false,

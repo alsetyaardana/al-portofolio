@@ -46,7 +46,7 @@ export function Work() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border-strong bg-surface md:order-1"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border-strong bg-surface md:order-1"
               >
                 <Image
                   src={current.image.src}

@@ -4,7 +4,10 @@ import { MotionConfig } from "framer-motion";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { CommandProvider } from "@/components/CommandProvider";
 import { getAllPosts } from "@/lib/blog";
+import { getAllBooks } from "@/lib/books";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 const inter = Inter({
   variable: "--font-body",
@@ -117,6 +120,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const allPosts = getAllPosts();
+  const allBooks = getAllBooks();
 
   return (
     <html
@@ -130,7 +134,9 @@ export default function RootLayout({
         />
         <MotionConfig reducedMotion="user">
           <LanguageProvider>
-            <CommandProvider posts={allPosts}>{children}</CommandProvider>
+            <CommandProvider posts={allPosts} books={allBooks}>
+              {children}
+            </CommandProvider>
           </LanguageProvider>
         </MotionConfig>
       </body>

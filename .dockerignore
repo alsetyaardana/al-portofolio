@@ -2,6 +2,7 @@ node_modules
 .next
 .git
 dist
+data
 npm-debug.log
 Dockerfile
 Dockerfile.dev

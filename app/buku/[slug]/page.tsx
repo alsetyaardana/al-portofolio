@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { books } from "@/content/data";
+import { getBookBySlug } from "@/lib/books";
 import { BookDetailClient } from "./BookDetailClient";
 
-export function generateStaticParams() {
-  return books.map((book) => ({ slug: book.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -13,10 +11,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const book = books.find((b) => b.slug === slug);
+  const book = getBookBySlug(slug);
   if (!book) return {};
   const title = `${book.title.id} — Buku Gratis Alindra Setya Ardana`;
-  const description = book.summary.id[0].slice(0, 155);
+  const description = (book.summary.id[0] || book.lead.id).slice(0, 155);
   return {
     title,
     description,
@@ -39,7 +37,7 @@ export async function generateMetadata({
 
 export default async function BookDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const book = books.find((b) => b.slug === slug);
+  const book = getBookBySlug(slug);
   if (!book) notFound();
 
   const jsonLd = {
@@ -51,7 +49,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
     inLanguage: "id",
     bookFormat: "https://schema.org/EBook",
     isAccessibleForFree: true,
-    description: book.summary.id[0],
+    description: book.summary.id[0] || book.lead.id,
     author: {
       "@type": "Person",
       name: book.author.name,

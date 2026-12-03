@@ -5,10 +5,10 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
-import { books, bukuListPage, t } from "@/content/data";
+import { type Book, bukuListPage, t } from "@/content/data";
 import { useLanguage } from "@/components/LanguageProvider";
 
-export function BukuPageClient() {
+export function BukuPageClient({ books }: { books: Book[] }) {
   const { lang } = useLanguage();
   return (
     <>
@@ -41,6 +41,7 @@ export function BukuPageClient() {
                         alt={book.cover.alt}
                         width={book.cover.width}
                         height={book.cover.height}
+                        unoptimized={book.cover.src.startsWith("/api/")}
                         className="w-[160px] rounded border border-border-strong sm:w-[180px]"
                       />
                     </Link>

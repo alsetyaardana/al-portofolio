@@ -12,7 +12,7 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
 import {
-  books,
+  type Book,
   externalLinks,
   getTopPicks,
   hub,
@@ -26,7 +26,6 @@ import { useLanguage } from "./LanguageProvider";
 import { Nav } from "./Nav";
 
 const topPicks = getTopPicks(projects);
-const featuredBook = books[0];
 
 function SignalTopologyBackdrop() {
   const paths = [
@@ -141,9 +140,11 @@ function SpotlightCard({
 export function HubHomeClient({
   latestPosts,
   totalPosts,
+  featuredBook,
 }: {
   latestPosts: PostMeta[];
   totalPosts: number;
+  featuredBook: Book | null;
 }) {
   const { lang } = useLanguage();
   const [slideIdx, setSlideIdx] = useState(0);
@@ -384,29 +385,41 @@ export function HubHomeClient({
                   {t(hub.cards.bukuKicker, lang)}
                 </span>
 
-                <div className="mb-5 flex items-start gap-4">
-                  <motion.div
-                    whileHover={{ y: -3, scale: 1.03 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                    className="relative h-24 w-[68px] shrink-0 overflow-hidden rounded border border-border-strong"
-                  >
-                    <Image
-                      src={featuredBook.cover.src}
-                      alt={featuredBook.cover.alt}
-                      fill
-                      sizes="68px"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                  <div>
+                {featuredBook ? (
+                  <div className="mb-5 flex items-start gap-4">
+                    <motion.div
+                      whileHover={{ y: -3, scale: 1.03 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                      className="relative h-24 w-[68px] shrink-0 overflow-hidden rounded border border-border-strong"
+                    >
+                      <Image
+                        src={featuredBook.cover.src}
+                        alt={featuredBook.cover.alt}
+                        fill
+                        sizes="68px"
+                        unoptimized={featuredBook.cover.src.startsWith("/api/")}
+                        className="object-cover"
+                      />
+                    </motion.div>
+                    <div>
+                      <h2 className="mb-1.5 font-display text-xl font-semibold leading-snug">
+                        {t(featuredBook.title, lang)}
+                      </h2>
+                      <p className="text-sm leading-relaxed text-text-dim">
+                        {t(hub.cards.bukuDesc, lang)}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mb-5">
                     <h2 className="mb-1.5 font-display text-xl font-semibold leading-snug">
-                      {t(featuredBook.title, lang)}
+                      {t(hub.cards.bukuTitle, lang)}
                     </h2>
                     <p className="text-sm leading-relaxed text-text-dim">
                       {t(hub.cards.bukuDesc, lang)}
                     </p>
                   </div>
-                </div>
+                )}
 
                 <div className="mt-auto">
                   <Link

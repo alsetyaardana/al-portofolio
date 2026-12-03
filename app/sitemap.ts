@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { books } from "@/content/data";
 import { getAllPosts } from "@/lib/blog";
+import { getAllBooks } from "@/lib/books";
+
+export const dynamic = "force-dynamic";
 
 const baseUrl = "https://www.alindra.my.id";
 
@@ -38,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const bookRoutes: MetadataRoute.Sitemap = books.map((book) => ({
+  const bookRoutes: MetadataRoute.Sitemap = getAllBooks().map((book) => ({
     url: `${baseUrl}/buku/${book.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly",

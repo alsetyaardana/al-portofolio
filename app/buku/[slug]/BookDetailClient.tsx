@@ -56,6 +56,7 @@ export function BookDetailClient({ book }: { book: Book }) {
                 width={book.cover.width}
                 height={book.cover.height}
                 priority
+                unoptimized={book.cover.src.startsWith("/api/")}
                 className="mx-auto w-[200px] rounded border border-border-strong"
               />
             </Reveal>

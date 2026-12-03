@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { BlogListClient } from "@/components/BlogListClient";
 import { getAllPosts } from "@/lib/blog";
 
+export const dynamic = "force-dynamic";
+
 const title = "Blog";
 const description =
   "Kumpulan catatan teknis, produktivitas, AI, automation, dan tulisan personal Alindra Setya Ardana.";

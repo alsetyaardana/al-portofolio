@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, FileText, FolderKanban, Search, User, X } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
-import { books, externalLinks, nav, projects, t } from "@/content/data";
+import { type Book, externalLinks, nav, projects, t } from "@/content/data";
 import { useLanguage } from "./LanguageProvider";
 
 type CommandItem = {
@@ -20,10 +20,12 @@ export function CommandHubPalette({
   open,
   onClose,
   posts,
+  books,
 }: {
   open: boolean;
   onClose: () => void;
   posts: PostMeta[];
+  books: Book[];
 }) {
   const { lang } = useLanguage();
   const router = useRouter();
@@ -96,7 +98,7 @@ export function CommandHubPalette({
     }));
 
     return [...pages, ...projectItems, ...bookItems, ...postItems];
-  }, [lang, posts]);
+  }, [lang, posts, books]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

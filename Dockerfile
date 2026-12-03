@@ -12,10 +12,13 @@ RUN npm run build
 FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
+ENV DATA_DIR=/app/data
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
 COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/content/posts ./content/posts
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+RUN mkdir -p /app/data/posts /app/data/uploads/blog /app/data/uploads/books && chown -R nextjs:nodejs /app/data
 USER nextjs
 EXPOSE 3000
 CMD ["node", "server.js"]

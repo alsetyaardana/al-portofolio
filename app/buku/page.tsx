@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { getAllBooks } from "@/lib/books";
 import { BukuPageClient } from "./BukuPageClient";
+
+export const dynamic = "force-dynamic";
 
 const title = "Buku";
 const description =
@@ -14,5 +17,6 @@ export const metadata: Metadata = {
 };
 
 export default function BukuPage() {
-  return <BukuPageClient />;
+  const books = getAllBooks();
+  return <BukuPageClient books={books} />;
 }
